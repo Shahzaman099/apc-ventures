@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -38,39 +39,18 @@ export function Navbar() {
     >
       <div className="mx-auto flex h-[82px] max-w-[92rem] items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex shrink-0 items-center gap-3">
-          <span className="apv-logo-mark nav-logo-mark" aria-hidden="true">
-            <svg viewBox="0 0 56 56" width="40" height="40" className="h-10 w-10 max-h-10 max-w-10">
-              <defs>
-                <linearGradient id="apvMark" x1="6" x2="50" y1="8" y2="48">
-                  <stop offset="0%" stopColor="#06B6D4" />
-                  <stop offset="48%" stopColor="#2563EB" />
-                  <stop offset="100%" stopColor="#7C3AED" />
-                </linearGradient>
-                <linearGradient id="apvInner" x1="10" x2="46" y1="8" y2="48">
-                  <stop offset="0%" stopColor="#172554" />
-                  <stop offset="100%" stopColor="#0B1020" />
-                </linearGradient>
-              </defs>
-              <rect width="56" height="56" rx="18" fill="url(#apvMark)" />
-              <rect x="3" y="3" width="50" height="50" rx="16" fill="url(#apvInner)" />
-              <path d="M12 39L21 17h5l9 22h-5l-1.8-4.8H18.8L17 39h-5zm8.3-9h6.4L23.5 21 20.3 30z" fill="#FFFFFF" />
-              <path d="M32 39V17h8.2c5 0 8 2.7 8 7.1 0 4.5-3 7.2-8 7.2h-3.4V39H32zm4.8-11.8h3c2.2 0 3.5-1.1 3.5-3.1 0-1.9-1.3-3-3.5-3h-3v6.1z" fill="#7DD3FC" />
-              <path d="M41.5 17h5.2l-7.2 22h-4.1l6.1-22z" fill="#A78BFA" opacity="0.95" />
-              <text
-                x="28.4"
-                y="42.5"
-                textAnchor="middle"
-                fill="#FFFFFF"
-                fontFamily="Sora, Inter, sans-serif"
-                fontSize="6"
-                fontWeight="800"
-                letterSpacing="1.2"
-              >
-                APV
-              </text>
-            </svg>
+          <span className="relative flex h-10 w-10 shrink-0 overflow-hidden rounded-[14px] bg-navy shadow-[0_16px_45px_rgba(37,99,235,0.28)] ring-1 ring-white/15 sm:h-11 sm:w-11 sm:rounded-[16px]" aria-hidden="true">
+            <Image
+              src="/apc-ventures-logo.png"
+              alt=""
+              width={44}
+              height={44}
+              priority
+              className="h-full w-full object-contain"
+              sizes="44px"
+            />
           </span>
-          <span>
+          <span className="hidden sm:block">
             <span className="block font-heading text-lg font-semibold tracking-tight text-white">APC Ventures</span>
             <span className="hidden whitespace-nowrap text-[9px] font-bold uppercase tracking-[0.22em] text-cyan sm:block">
               Innovate / Build / Grow

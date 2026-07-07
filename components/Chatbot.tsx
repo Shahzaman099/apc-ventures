@@ -1,7 +1,8 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Bot, MessageCircle, Send, Sparkles, UserRound, X } from "lucide-react";
+import { Send, UserRound, X } from "lucide-react";
+import Image from "next/image";
 import type { FormEvent } from "react";
 import { useEffect, useRef, useState } from "react";
 
@@ -115,8 +116,15 @@ export function Chatbot() {
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_20%,rgba(6,182,212,0.22),transparent_32%),radial-gradient(circle_at_86%_10%,rgba(124,58,237,0.24),transparent_34%)]" />
               <div className="relative flex items-start justify-between gap-4">
                 <div className="flex gap-3">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-brand-gradient shadow-glow">
-                    <Sparkles className="h-5 w-5" aria-hidden="true" />
+                  <span className="relative flex h-11 w-11 shrink-0 overflow-hidden rounded-2xl bg-navy shadow-glow ring-1 ring-white/15" aria-hidden="true">
+                    <Image
+                      src="/apc-ventures-logo.png"
+                      alt=""
+                      width={44}
+                      height={44}
+                      className="h-full w-full object-contain"
+                      sizes="44px"
+                    />
                   </span>
                   <div className="min-w-0">
                     <h2 className="font-heading text-base font-semibold tracking-tight">APC AI Assistant</h2>
@@ -141,8 +149,15 @@ export function Chatbot() {
                   className={cn("flex min-w-0 gap-3", message.role === "user" ? "justify-end" : "justify-start")}
                 >
                   {message.role === "bot" ? (
-                    <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 text-cyan ring-1 ring-white/10">
-                      <Bot className="h-4 w-4" aria-hidden="true" />
+                    <span className="relative mt-1 flex h-8 w-8 shrink-0 overflow-hidden rounded-full bg-navy ring-1 ring-white/15">
+                      <Image
+                        src="/apc-ventures-logo.png"
+                        alt=""
+                        width={32}
+                        height={32}
+                        className="h-full w-full object-contain"
+                        sizes="32px"
+                      />
                     </span>
                   ) : null}
                   <div
@@ -237,7 +252,14 @@ export function Chatbot() {
                 transition={{ duration: 0.18 }}
                 className="relative"
               >
-                <MessageCircle className="h-6 w-6" aria-hidden="true" />
+                <Image
+                  src="/apc-ventures-logo.png"
+                  alt=""
+                  width={40}
+                  height={40}
+                  className="h-10 w-10 rounded-[14px] object-contain"
+                  sizes="40px"
+                />
               </motion.span>
             )}
           </AnimatePresence>

@@ -75,45 +75,6 @@ section {
   display: none;
 }
 
-.apv-logo-mark {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  height: 44px;
-  max-height: 44px;
-  max-width: 44px;
-  overflow: hidden;
-  width: 44px;
-  border-radius: 18px;
-  box-shadow: 0 16px 45px rgba(37, 99, 235, 0.34);
-}
-
-.apv-logo-mark svg {
-  display: block;
-  height: 100%;
-  max-height: 44px;
-  max-width: 44px;
-  width: 100%;
-}
-
-.nav-logo-mark {
-  height: 40px;
-  max-height: 40px;
-  max-width: 40px;
-  width: 40px;
-}
-
-.apv-logo-mark::after {
-  position: absolute;
-  inset: 1px;
-  content: "";
-  border-radius: 17px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
-  pointer-events: none;
-}
-
 .apc-globe {
   position: absolute;
   inset: 10%;
@@ -251,13 +212,6 @@ section {
 @media (max-width: 640px) {
   section {
     scroll-margin-top: 92px;
-  }
-
-  .nav-logo-mark {
-    height: 40px;
-    max-height: 40px;
-    max-width: 40px;
-    width: 40px;
   }
 
   .apc-globe {

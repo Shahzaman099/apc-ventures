@@ -1,4 +1,5 @@
 import { Github, Linkedin, Mail, MapPin, Radio, Send } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 
 import { navLinks, services } from "@/lib/site";
@@ -21,29 +22,15 @@ export function Footer() {
       <div className="relative mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1.1fr_1.6fr_1fr]">
         <div>
           <Link href="/" className="inline-flex items-center gap-3">
-            <span className="apv-logo-mark" aria-hidden="true">
-              <svg viewBox="0 0 56 56" className="h-11 w-11">
-                <defs>
-                  <linearGradient id="apvFooterMark" x1="6" x2="50" y1="8" y2="48">
-                    <stop offset="0%" stopColor="#06B6D4" />
-                    <stop offset="48%" stopColor="#2563EB" />
-                    <stop offset="100%" stopColor="#7C3AED" />
-                  </linearGradient>
-                </defs>
-                <rect width="56" height="56" rx="18" fill="url(#apvFooterMark)" />
-                <text
-                  x="28"
-                  y="34"
-                  textAnchor="middle"
-                  fill="white"
-                  fontFamily="Sora, Inter, sans-serif"
-                  fontSize="14"
-                  fontWeight="800"
-                  letterSpacing="-0.8"
-                >
-                  APV
-                </text>
-              </svg>
+            <span className="relative flex h-12 w-12 shrink-0 overflow-hidden rounded-[17px] bg-navy shadow-[0_18px_55px_rgba(37,99,235,0.28)] ring-1 ring-white/15" aria-hidden="true">
+              <Image
+                src="/apc-ventures-logo.png"
+                alt=""
+                width={48}
+                height={48}
+                className="h-full w-full object-contain"
+                sizes="48px"
+              />
             </span>
             <span>
               <span className="block font-heading text-2xl font-semibold tracking-tight">APC Ventures</span>
