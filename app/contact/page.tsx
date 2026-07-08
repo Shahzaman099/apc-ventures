@@ -16,7 +16,7 @@ import {
   Workflow
 } from "lucide-react";
 
-import { Button } from "@/components/Button";
+import { ContactForm } from "@/components/ContactForm";
 import { InternalPageHero } from "@/components/InternalPageHero";
 import { PremiumCTA } from "@/components/PremiumCTA";
 import { Reveal } from "@/components/Reveal";
@@ -27,18 +27,6 @@ export const metadata: Metadata = {
   description:
     "Contact APC Ventures to discuss software development, AI products, SaaS platforms, cloud engineering, automation, and digital transformation projects."
 };
-
-const projectTypes = [
-  "Website or web platform",
-  "Mobile app",
-  "AI automation",
-  "SaaS product",
-  "CRM or ERP system",
-  "Cloud modernization",
-  "Not sure yet"
-];
-
-const budgetRanges = ["Under $5k", "$5k - $15k", "$15k - $50k", "$50k+", "Need guidance"];
 
 const contactCards = [
   {
@@ -177,70 +165,7 @@ export default function ContactPage() {
       <section id="contact-form" className="bg-light px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:items-start">
           <Reveal>
-            <form className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-card sm:p-8">
-              <div className="mb-8">
-                <p className="text-xs font-bold uppercase tracking-[0.24em] text-primary">Project brief</p>
-                <h2 className="mt-3 font-heading text-3xl font-semibold tracking-tight text-navy">Tell us what you need.</h2>
-                <p className="mt-3 leading-7 text-slate-600">
-                  Share enough context for a useful first response. No pressure, no generic sales script.
-                </p>
-              </div>
-              <div className="grid gap-5 sm:grid-cols-2">
-                <label className="block min-w-0">
-                  <span className="text-sm font-semibold text-navy">Name</span>
-                  <input
-                    className="mt-2 h-12 w-full rounded-2xl border border-slate-200 bg-light px-4 text-sm outline-none transition focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
-                    placeholder="Your name"
-                    type="text"
-                  />
-                </label>
-                <label className="block min-w-0">
-                  <span className="text-sm font-semibold text-navy">Email</span>
-                  <input
-                    className="mt-2 h-12 w-full rounded-2xl border border-slate-200 bg-light px-4 text-sm outline-none transition focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
-                    placeholder="you@company.com"
-                    type="email"
-                  />
-                </label>
-                <label className="block min-w-0">
-                  <span className="text-sm font-semibold text-navy">Company</span>
-                  <input
-                    className="mt-2 h-12 w-full rounded-2xl border border-slate-200 bg-light px-4 text-sm outline-none transition focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
-                    placeholder="Company name"
-                    type="text"
-                  />
-                </label>
-                <label className="block min-w-0">
-                  <span className="text-sm font-semibold text-navy">Project Type</span>
-                  <select className="mt-2 h-12 w-full rounded-2xl border border-slate-200 bg-light px-4 text-sm outline-none transition focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10">
-                    {projectTypes.map((type) => (
-                      <option key={type}>{type}</option>
-                    ))}
-                  </select>
-                </label>
-                <label className="block min-w-0 sm:col-span-2">
-                  <span className="text-sm font-semibold text-navy">Budget Range</span>
-                  <select className="mt-2 h-12 w-full rounded-2xl border border-slate-200 bg-light px-4 text-sm outline-none transition focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10">
-                    {budgetRanges.map((range) => (
-                      <option key={range}>{range}</option>
-                    ))}
-                  </select>
-                </label>
-              </div>
-              <label className="mt-5 block min-w-0">
-                <span className="text-sm font-semibold text-navy">Message</span>
-                <textarea
-                  className="mt-2 min-h-36 w-full rounded-2xl border border-slate-200 bg-light px-4 py-3 text-sm outline-none transition focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
-                  placeholder="Share your goals, timeline, features, current tools, audience, or business problem."
-                />
-              </label>
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-sm leading-6 text-slate-500">We typically respond within one business day.</p>
-                <Button type="button" className="w-full sm:w-auto">
-                  Send Inquiry
-                </Button>
-              </div>
-            </form>
+            <ContactForm />
           </Reveal>
 
           <div className="space-y-5">
