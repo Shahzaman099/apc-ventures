@@ -28,6 +28,9 @@ type ContactFormState = {
 
 type SubmitState = "idle" | "submitting" | "success" | "error";
 
+const web3FormsAccessKey = "742eb5af-57a1-41d9-b6a9-cf1ad1566464";
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 const initialFormState: ContactFormState = {
   name: "",
   email: "",
@@ -54,30 +57,68 @@ export function ContactForm() {
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setSubmitState("submitting");
     setFeedback("");
 
+    const trimmedData = {
+      name: formData.name.trim(),
+      email: formData.email.trim(),
+      company: formData.company.trim(),
+      projectType: formData.projectType,
+      budgetRange: formData.budgetRange,
+      message: formData.message.trim()
+    };
+
+    if (!trimmedData.name) {
+      setSubmitState("error");
+      setFeedback("Please enter your name.");
+      return;
+    }
+
+    if (!trimmedData.email || !emailPattern.test(trimmedData.email)) {
+      setSubmitState("error");
+      setFeedback("Please enter a valid email address.");
+      return;
+    }
+
+    if (!trimmedData.message) {
+      setSubmitState("error");
+      setFeedback("Please share a short project message.");
+      return;
+    }
+
+    setSubmitState("submitting");
+
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: {
+          Accept: "application/json",
           "Content-Type": "application/json"
         },
-        body: JSON.stringify(formData)
+        body: JSON.stringify({
+          access_key: web3FormsAccessKey,
+          subject: "New APC Ventures Project Inquiry",
+          name: trimmedData.name,
+          email: trimmedData.email,
+          company: trimmedData.company,
+          projectType: trimmedData.projectType,
+          budgetRange: trimmedData.budgetRange,
+          message: trimmedData.message
+        })
       });
 
-      const result = (await response.json().catch(() => null)) as { message?: string } | null;
+      const result = (await response.json().catch(() => null)) as { success?: boolean } | null;
 
-      if (!response.ok) {
-        throw new Error(result?.message || "Something went wrong. Please try again.");
+      if (!response.ok || result?.success === false) {
+        throw new Error("Unable to send your inquiry right now. Please try again.");
       }
 
       setSubmitState("success");
-      setFeedback("Thanks. Your inquiry has been sent successfully. APC Ventures will respond soon.");
+      setFeedback("Thanks! Your inquiry has been sent successfully.");
       setFormData(initialFormState);
-    } catch (error) {
+    } catch {
       setSubmitState("error");
-      setFeedback(error instanceof Error ? error.message : "Something went wrong. Please try again.");
+      setFeedback("Unable to send your inquiry right now. Please try again.");
     }
   };
 
