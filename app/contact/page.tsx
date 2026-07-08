@@ -4,10 +4,13 @@ import {
   Bot,
   CheckCircle2,
   Clock3,
+  Globe2,
   HelpCircle,
   Mail,
   MapPin,
+  MessageCircle,
   MessageSquareText,
+  Phone,
   Radio,
   Sparkles,
   Workflow
@@ -40,9 +43,30 @@ const budgetRanges = ["Under $5k", "$5k - $15k", "$15k - $50k", "$50k+", "Need g
 const contactCards = [
   {
     title: "Email",
-    value: "hello@apcventures.com",
+    value: "apcventures.tech@gmail.com",
     description: "Send project briefs, partnership requests, or general inquiries.",
+    href: "mailto:apcventures.tech@gmail.com",
+    actionLabel: "Email APC Ventures",
     Icon: Mail
+  },
+  {
+    title: "Phone / WhatsApp",
+    value: "+92 306 8638070",
+    description: "Call directly or start a WhatsApp conversation about your project.",
+    href: "tel:+923068638070",
+    actionLabel: "Call Now",
+    secondaryHref: "https://wa.me/923068638070",
+    secondaryLabel: "Open WhatsApp",
+    Icon: Phone
+  },
+  {
+    title: "Website",
+    value: "apc-ventures.vercel.app",
+    description: "Visit the official APC Ventures website for services, solutions, and project inquiries.",
+    href: "https://apc-ventures.vercel.app/",
+    actionLabel: "Visit Website",
+    external: true,
+    Icon: Globe2
   },
   {
     title: "Location",
@@ -120,7 +144,7 @@ function ContactHeroVisual() {
               </div>
             ))}
           </div>
-          <div className="relative mt-4 rounded-2xl border border-white/10 bg-white/[0.08] p-4">
+            <div className="relative mt-4 rounded-2xl border border-white/10 bg-white/[0.08] p-4">
             <div className="flex items-center gap-3">
               <Clock3 className="h-5 w-5 text-cyan" aria-hidden="true" />
               <p className="text-sm font-medium text-white/75">Most inquiries receive a practical response within one business day.</p>
@@ -220,7 +244,7 @@ export default function ContactPage() {
           </Reveal>
 
           <div className="space-y-5">
-            {contactCards.map(({ title, value, description, Icon }, index) => (
+            {contactCards.map(({ title, value, description, href, actionLabel, secondaryHref, secondaryLabel, external, Icon }, index) => (
               <Reveal key={title} delay={index * 0.05}>
                 <article className="rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-card">
                   <div className="flex gap-4">
@@ -229,8 +253,42 @@ export default function ContactPage() {
                     </span>
                     <div>
                       <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary">{title}</p>
-                      <h3 className="mt-2 break-words font-heading text-2xl font-semibold tracking-tight text-navy">{value}</h3>
+                      {href ? (
+                        <a
+                          href={href}
+                          className="mt-2 block break-words font-heading text-2xl font-semibold tracking-tight text-navy transition hover:text-primary"
+                          target={external ? "_blank" : undefined}
+                          rel={external ? "noreferrer" : undefined}
+                        >
+                          {value}
+                        </a>
+                      ) : (
+                        <h3 className="mt-2 break-words font-heading text-2xl font-semibold tracking-tight text-navy">{value}</h3>
+                      )}
                       <p className="mt-3 leading-7 text-slate-600">{description}</p>
+                      {actionLabel && href ? (
+                        <div className="mt-4 flex flex-wrap gap-2">
+                          <a
+                            href={href}
+                            className="rounded-full bg-[#F3F8FF] px-3 py-2 text-xs font-bold text-primary transition hover:bg-primary hover:text-white"
+                            target={external ? "_blank" : undefined}
+                            rel={external ? "noreferrer" : undefined}
+                          >
+                            {actionLabel}
+                          </a>
+                          {secondaryHref && secondaryLabel ? (
+                            <a
+                              href={secondaryHref}
+                              className="inline-flex items-center gap-1.5 rounded-full bg-navy px-3 py-2 text-xs font-bold text-white transition hover:bg-[#111936]"
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                              {secondaryLabel}
+                            </a>
+                          ) : null}
+                        </div>
+                      ) : null}
                     </div>
                   </div>
                 </article>

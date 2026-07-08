@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, MapPin, Radio, Send } from "lucide-react";
+import { Github, Globe2, Linkedin, Mail, MapPin, MessageCircle, Phone, Radio, Send } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -11,7 +11,8 @@ export function Footer() {
   const socials = [
     { label: "LinkedIn", href: "https://www.linkedin.com", Icon: Linkedin },
     { label: "GitHub", href: "https://www.github.com", Icon: Github },
-    { label: "Email", href: "mailto:hello@apcventures.com", Icon: Mail }
+    { label: "Email", href: "mailto:apcventures.tech@gmail.com", Icon: Mail },
+    { label: "WhatsApp", href: "https://wa.me/923068638070", Icon: MessageCircle }
   ];
 
   return (
@@ -80,7 +81,27 @@ export function Footer() {
             <ul className="mt-5 space-y-4 text-sm text-white/70">
               <li className="flex gap-3">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-cyan" aria-hidden="true" />
-                hello@apcventures.com
+                <a href="mailto:apcventures.tech@gmail.com" className="break-words transition hover:text-white">
+                  apcventures.tech@gmail.com
+                </a>
+              </li>
+              <li className="flex gap-3">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-cyan" aria-hidden="true" />
+                <a href="tel:+923068638070" className="transition hover:text-white">
+                  +92 306 8638070
+                </a>
+              </li>
+              <li className="flex gap-3">
+                <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-cyan" aria-hidden="true" />
+                <a href="https://wa.me/923068638070" className="transition hover:text-white" target="_blank" rel="noreferrer">
+                  WhatsApp APC Ventures
+                </a>
+              </li>
+              <li className="flex gap-3">
+                <Globe2 className="mt-0.5 h-4 w-4 shrink-0 text-cyan" aria-hidden="true" />
+                <a href="https://apc-ventures.vercel.app/" className="break-words transition hover:text-white" target="_blank" rel="noreferrer">
+                  apc-ventures.vercel.app
+                </a>
               </li>
               <li className="flex gap-3">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-cyan" aria-hidden="true" />
