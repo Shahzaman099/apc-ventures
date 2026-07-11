@@ -1,4 +1,4 @@
-import { Github, Globe2, Linkedin, Mail, MapPin, MessageCircle, Phone, Radio, Send } from "lucide-react";
+import { Facebook, Globe2, Instagram, Linkedin, Mail, MapPin, MessageCircle, Phone, Radio, Send } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -9,10 +9,26 @@ import { Button } from "./Button";
 export function Footer() {
   const serviceLinks = services.slice(0, 6);
   const socials = [
-    { label: "LinkedIn", href: "https://www.linkedin.com", Icon: Linkedin },
-    { label: "GitHub", href: "https://www.github.com", Icon: Github },
-    { label: "Email", href: "mailto:apcventures.tech@gmail.com", Icon: Mail },
-    { label: "WhatsApp", href: "https://wa.me/923068638070", Icon: MessageCircle }
+    {
+      label: "Visit APC Ventures on LinkedIn",
+      href: "https://www.linkedin.com/company/apc-ventures/",
+      Icon: Linkedin
+    },
+    {
+      label: "Visit APC Ventures on Facebook",
+      href: "https://www.facebook.com/apcventures.tech/",
+      Icon: Facebook
+    },
+    {
+      label: "Visit APC Ventures on Instagram",
+      href: "https://www.instagram.com/apcventures.tech/",
+      Icon: Instagram
+    },
+    {
+      label: "Chat with APC Ventures on WhatsApp",
+      href: "https://wa.me/923068638070",
+      Icon: MessageCircle
+    }
   ];
 
   return (
@@ -118,6 +134,8 @@ export function Footer() {
                   key={label}
                   href={href}
                   aria-label={label}
+                  target="_blank"
+                  rel="noreferrer"
                   className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/70 transition hover:-translate-y-0.5 hover:border-cyan/40 hover:bg-cyan/10 hover:text-white"
                 >
                   <Icon className="h-4 w-4" aria-hidden="true" />

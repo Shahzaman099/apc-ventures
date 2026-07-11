@@ -4,8 +4,11 @@ import {
   Bot,
   CheckCircle2,
   Clock3,
+  Facebook,
   Globe2,
   HelpCircle,
+  Instagram,
+  Linkedin,
   Mail,
   MapPin,
   MessageCircle,
@@ -67,6 +70,29 @@ const contactCards = [
     value: "Remote-first delivery",
     description: "Async communication, clear milestones, and global collaboration.",
     Icon: Radio
+  }
+];
+
+const socialLinks = [
+  {
+    label: "Visit APC Ventures on LinkedIn",
+    href: "https://www.linkedin.com/company/apc-ventures/",
+    Icon: Linkedin
+  },
+  {
+    label: "Visit APC Ventures on Facebook",
+    href: "https://www.facebook.com/apcventures.tech/",
+    Icon: Facebook
+  },
+  {
+    label: "Visit APC Ventures on Instagram",
+    href: "https://www.instagram.com/apcventures.tech/",
+    Icon: Instagram
+  },
+  {
+    label: "Chat with APC Ventures on WhatsApp",
+    href: "https://wa.me/923068638070",
+    Icon: MessageCircle
   }
 ];
 
@@ -231,6 +257,29 @@ export default function ContactPage() {
                       Use APC AI Assistant in the corner to explore services, pricing guidance, project types, or contact next steps.
                     </p>
                   </div>
+                </div>
+              </div>
+            </Reveal>
+            <Reveal delay={0.22}>
+              <div className="rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-sm">
+                <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary">Connect with us</p>
+                <h3 className="mt-3 font-heading text-2xl font-semibold tracking-tight text-navy">Follow APC Ventures</h3>
+                <p className="mt-3 leading-7 text-slate-600">
+                  Stay connected across our official social channels and message us directly on WhatsApp.
+                </p>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  {socialLinks.map(({ label, href, Icon }) => (
+                    <a
+                      key={label}
+                      href={href}
+                      aria-label={label}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-light text-primary transition hover:-translate-y-0.5 hover:border-primary/30 hover:bg-[#F3F8FF] hover:shadow-card"
+                    >
+                      <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
+                    </a>
+                  ))}
                 </div>
               </div>
             </Reveal>
